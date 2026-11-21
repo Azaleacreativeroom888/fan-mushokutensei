@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>キャラクターランキング — Mushoku Tensei Fan Log</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:          #1c1410;
+      --bg-warm:     #221a12;
+      --bg-card:     #271e15;
+      --bg-hover:    #2e2318;
+      --border:      #3a2e22;
+      --border-soft: #4a3c2c;
+      --text-main:   #d4c4a8;
+      --text-sub:    #9a8a70;
+      --text-dim:    #5a4e3c;
+      --sepia:       #c8a870;
+      --sepia-dark:  #8a6a40;
+      --rose:        #9a7060;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 200;
+      line-height: 1.9;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%,  rgba(180,140,80,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(140,100,60,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse 30% 20% at 10% 60%, rgba(160,120,70,0.03) 0%, transparent 50%);
+      pointer-events: none; z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    header, main, footer { position: relative; z-index: 1; }
+
+    @keyframes sway {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-5px) rotate(2deg); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim    { animation: fadeUp 0.7s ease both; }
+    .anim-d1 { animation-delay: 0.07s; }
+    .anim-d2 { animation-delay: 0.14s; }
+    .anim-d3 { animation-delay: 0.21s; }
+
+    /* ── HEADER ── */
+    header {
+      padding: 52px 20px 40px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .deco-topleft  { position: absolute; top: 14px; left: 18px; font-size: 18px; color: var(--sepia-dark); opacity: 0.25; animation: sway 7s ease-in-out infinite; }
+    .deco-topright { position: absolute; top: 14px; right: 18px; font-size: 14px; color: var(--rose); opacity: 0.2; animation: sway 9s ease-in-out infinite reverse; }
+
+    .header-ornament { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px; }
+    .ornament-line     { width: 50px; height: 1px; background: linear-gradient(to right, transparent, var(--sepia-dark)); }
+    .ornament-line.rev { background: linear-gradient(to left, transparent, var(--sepia-dark)); }
+    .ornament-diamond  { width: 5px; height: 5px; border: 1px solid var(--sepia-dark); transform: rotate(45deg); flex-shrink: 0; }
+    .ornament-text     { font-family: 'Cormorant Garamond', serif; font-size: 10px; font-style: italic; color: var(--text-dim); letter-spacing: 0.35em; }
+
+    .site-title {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 4vw, 34px); font-weight: 300; font-style: italic;
+      color: var(--text-main); letter-spacing: 0.06em; margin-bottom: 4px;
+      text-shadow: 0 2px 20px rgba(180,140,80,0.12); text-decoration: none;
+    }
+
+    .page-label { font-family: 'Cormorant Garamond', serif; font-size: 10px; letter-spacing: 0.5em; color: var(--text-dim); margin-bottom: 28px; }
+
+    nav { display: inline-flex; border: 1px solid var(--border); overflow: hidden; border-radius: 2px; }
+    nav a { color: var(--text-sub); text-decoration: none; font-size: 9px; letter-spacing: 0.4em; font-family: 'Cormorant Garamond', serif; padding: 7px 22px; transition: color 0.3s, background 0.3s; border-right: 1px solid var(--border); }
+    nav a:last-child { border-right: none; }
+    nav a:hover { color: var(--sepia); background: var(--bg-hover); }
+
+    /* ── MAIN ── */
+    main { max-width: 680px; margin: 0 auto; padding: 52px 24px 80px; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 36px; }
+    .breadcrumb a, .breadcrumb span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10px; letter-spacing: 0.3em;
+      color: var(--text-dim); text-decoration: none; transition: color 0.2s;
+    }
+    .breadcrumb a:hover { color: var(--text-sub); }
+    .breadcrumb .sep { opacity: 0.4; }
+    .breadcrumb .current { color: var(--text-sub); }
+
+    /* ── SECTION HEADER ── */
+    .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .section-deco  { font-size: 11px; color: var(--sepia-dark); }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: 11px; font-weight: 400; letter-spacing: 0.45em; color: var(--text-sub); text-transform: uppercase; white-space: nowrap; }
+    .section-line  { flex: 1; height: 1px; background: linear-gradient(to right, var(--border-soft), transparent); }
+
+    .rank-note {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 2;
+      margin-bottom: 30px;
+    }
+
+    /* ── RANK CARDS ── */
+    .ranking { display: flex; flex-direction: column; gap: 12px; }
+
+    .rank-card {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--bg-card);
+      overflow: hidden;
+      position: relative;
+      animation: fadeUp 0.6s ease both;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .rank-card:nth-child(1)  { animation-delay: 0.05s; }
+    .rank-card:nth-child(2)  { animation-delay: 0.10s; }
+    .rank-card:nth-child(3)  { animation-delay: 0.15s; }
+    .rank-card:nth-child(4)  { animation-delay: 0.20s; }
+    .rank-card:nth-child(5)  { animation-delay: 0.25s; }
+    .rank-card:nth-child(6)  { animation-delay: 0.30s; }
+    .rank-card:nth-child(7)  { animation-delay: 0.35s; }
+    .rank-card:nth-child(8)  { animation-delay: 0.40s; }
+    .rank-card:nth-child(9)  { animation-delay: 0.45s; }
+    .rank-card:nth-child(10) { animation-delay: 0.50s; }
+
+    .rank-card:hover { border-color: var(--border-soft); box-shadow: 0 6px 28px rgba(0,0,0,0.35); }
+
+    /* 順位の数字 */
+    .rank-num {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      background: var(--bg-warm);
+      padding: 14px 0;
+    }
+
+    .rank-num .n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1;
+      color: var(--text-dim);
+    }
+
+    .rank-num .crown {
+      font-size: 10px;
+      margin-top: 6px;
+      color: var(--sepia-dark);
+      opacity: 0;
+    }
+
+    /* 上位3位は少し特別に */
+    .rank-card.top1 { border-color: var(--sepia-dark); }
+    .rank-card.top1 .rank-num .n { color: var(--sepia); font-size: 38px; }
+    .rank-card.top1 .rank-num .crown { opacity: 1; }
+    .rank-card.top2 .rank-num .n { color: var(--text-sub); font-size: 34px; }
+    .rank-card.top2 .rank-num .crown { opacity: 0.6; }
+    .rank-card.top3 .rank-num .n { color: var(--rose); font-size: 32px; }
+    .rank-card.top3 .rank-num .crown { opacity: 0.4; }
+
+    .rank-card.top1::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(to right, var(--sepia-dark), var(--rose), transparent);
+    }
+
+    /* 本体 */
+    .rank-body { padding: 18px 22px 18px; }
+
+    .rank-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rank-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-main);
+    }
+
+    .rank-card.top1 .rank-name { font-size: 19px; }
+
+    .rank-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8px;
+      letter-spacing: 0.3em;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      padding: 1px 10px;
+      border-radius: 10px;
+    }
+
+    .rank-comment {
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 2.1;
+    }
+
+    /* キャラのイラストを載せるとき用 */
+    .rank-img {
+      margin-top: 14px;
+    }
+
+    .rank-img img {
+      display: block;
+      max-width: 100%;
+      max-height: 300px;
+      width: auto;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      object-fit: contain;
+      background: var(--bg);
+    }
+
+    /* ── DIVIDER ── */
+    .divider { display: flex; align-items: center; gap: 10px; margin: 40px 0 0; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--border-soft), transparent); }
+    .divider span { font-size: 11px; color: var(--sepia-dark); }
+    .divider .sm  { font-size: 9px; color: var(--text-dim); }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid var(--border); padding: 30px 20px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; max-width: 680px; margin: 0 auto; }
+    .footer-mark    { font-family: 'Cormorant Garamond', serif; font-size: 12px; color: var(--text-dim); letter-spacing: 0.3em; font-style: italic; }
+    .footer-flowers { font-size: 11px; color: var(--text-dim); letter-spacing: 0.3em; }
+    .footer-copy    { font-family: 'Cormorant Garamond', serif; font-size: 10px; color: var(--text-dim); letter-spacing: 0.2em; }
+
+    @media (max-width: 480px) {
+      .rank-card { grid-template-columns: 48px 1fr; }
+      .rank-num .n { font-size: 24px; }
+      .rank-card.top1 .rank-num .n { font-size: 30px; }
+      .rank-body { padding: 14px 16px; }
+      .footer-inner { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="deco-topleft">✾</div>
+    <div class="deco-topright">❧</div>
+
+    <div class="header-ornament anim">
+      <div class="ornament-line rev"></div>
+      <div class="ornament-diamond"></div>
+      <span class="ornament-text">fan archive</span>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line"></div>
+    </div>
+
+    <a href="index.html" class="site-title anim anim-d1">Mushoku Tensei Fan Log</a>
+    <div class="page-label anim anim-d2">— RANKING —</div>
+
+    <nav class="anim anim-d3">
+      <a href="index.html">HOME</a>
+      <a href="blog.html">BLOG</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="about.html">ABOUT</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="breadcrumb anim">
+      <a href="gallery.html">GALLERY</a>
+      <span class="sep">→</span>
+      <span class="current">キャラクターランキング</span>
+    </div>
+
+    <div class="section-header">
+      <span class="section-deco">✦</span>
+      <span class="section-title">Character Ranking</span>
+      <div class="section-line"></div>
+    </div>
+
+    <p class="rank-note">
+      好きなキャラクターを順位つきで。順位は読み進めたりアニメを見たりするたびに変わるかもしれません。
+    </p>
+
+    <div class="ranking">
+
+      <!-- 1位 -->
+      <div class="rank-card top1">
+        <div class="rank-num"><span class="n">1</span><span class="crown">✦</span></div>
+        <div class="rank-body">
+          <div class="rank-head">
+            <span class="rank-name">エリス</span>
+            <span class="rank-tag">HEROINE</span>
+          </div>
+          <p class="rank-comment">粗がいっぱいあるけど、ルーデウスと一緒に成長していく姿が好き。思ったことを思ったように生きているところに憧れる。</p>
+          <!-- イラストを載せるとき ↓
+          <div class="rank-img"><img src="ファイル名.jpg" alt="エリス"></div>
+          -->
+        </div>
+      </div>
+
+      <!-- 2位 -->
+      <div class="rank-card top2">
+        <div class="rank-num"><span class="n">2</span><span class="crown">✦</span></div>
+        <div class="rank-body">
+          <div class="rank-head">
+            <span class="rank-name">ロキシー</span>
+            <span class="rank-tag">HEROINE</span>
+          </div>
+          <p class="rank-comment">憧れの女神的な存在なのに、可愛い欠点もあるところが好き。ファンアートも描きたい。</p>
+        </div>
+      </div>
+
+      <!-- 3位 -->
+      <div class="rank-card top3">
+        <div class="rank-num"><span class="n">3</span><span class="crown">✦</span></div>
+        <div class="rank-body">
+          <div class="rank-head">
+            <span class="rank-name">シルフィ</span>
+            <span class="rank-tag">HEROINE</span>
+          </div>
+          <p class="rank-comment">完璧すぎて粗がないけれど、悲しい生い立ちがある。</p>
+        </div>
+      </div>
+
+      <!-- 4位 -->
+      <div class="rank-card">
+        <div class="rank-num"><span class="n">4</span></div>
+        <div class="rank-body">
+          <div class="rank-head">
+            <span class="rank-name">ルイジェルド</span>
+            <span class="rank-tag">MAGIC CONTINENT</span>
+          </div>
+          <p class="rank-comment">魔大陸編が好きな理由のひとつ。</p>
+        </div>
+      </div>
+
+      <!-- 5位 -->
+      <div class="rank-card">
+        <div class="rank-num"><span class="n">5</span></div>
+        <div class="rank-body">
+          <div class="rank-head">
+            <span class="rank-name">パウロ</span>
+            <span class="rank-tag">FAMILY</span>
+          </div>
+          <p class="rank-comment">色男で、父親としても頼れるところがある。でも欠点はクズなところ。一筋縄ではいかないキャラ。</p>
+        </div>
+      </div>
+
+      <!-- 6位 -->
+      <div class="rank-card">
+        <div class="rank-num"><span class="n">6</span></div>
+        <div class="rank-body">
+          <div class="rank-head">
+            <span class="rank-name">アイシャ</span>
+            <span class="rank-tag">FAMILY</span>
+          </div>
+          <p class="rank-comment">妹としての可愛さ。ワシャワシャしたくなる可愛さで、しかも優秀。</p>
+        </div>
+      </div>
+
+      <!-- 7位 -->
+      <div class="rank-card">
+        <div class="rank-num"><span class="n">7</span></div>
+        <div class="rank-body">
+          <div class="rank-head">
+            <span class="rank-name">ナナホシ</span>
+            <span class="rank-tag">OTHERS</span>
+          </div>
+          <p class="rank-comment">孤独な土地で辛い思いをする姿が印象的。ここに感想を書く。</p>
+        </div>
+      </div>
+
+      <!-- 8位 -->
+      <div class="rank-card">
+        <div class="rank-num"><span class="n">8</span></div>
+        <div class="rank-body">
+          <div class="rank-head">
+            <span class="rank-name">ペルギウス</span>
+            <span class="rank-tag">OTHERS</span>
+          </div>
+          <p class="rank-comment">想像していた通りの、眉間に皺が入った屈強な男だった。</p>
+        </div>
+      </div>
+
+      <!-- 9位 -->
+      <div class="rank-card">
+        <div class="rank-num"><span class="n">9</span></div>
+        <div class="rank-body">
+          <div class="rank-head">
+            <span class="rank-name">リーリャ</span>
+            <span class="rank-tag">FAMILY</span>
+          </div>
+          <p class="rank-comment">近衛兵だったと小説で知って、意外と強いんだなと思った。</p>
+        </div>
+      </div>
+
+      <!-- 10位 -->
+      <div class="rank-card">
+        <div class="rank-num"><span class="n">10</span></div>
+        <div class="rank-body">
+          <div class="rank-head">
+            <span class="rank-name">ルーデウス</span>
+            <span class="rank-tag">PROTAGONIST</span>
+          </div>
+          <p class="rank-comment">ここに感想を書く。</p>
+        </div>
+      </div>
+
+    </div><!-- /ranking -->
+
+    <div class="divider"><span>✿</span><span class="sm">· · ·</span><span>✿</span></div>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-mark">Fan Archive</span>
+      <span class="footer-flowers">✾ · ✿ · ❀</span>
+      <span class="footer-copy">© Fan Log — 無職転生</span>
+    </div>
+  </footer>
+
+</body>
+</html>
