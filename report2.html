@@ -250,6 +250,106 @@
       background: var(--bg);
     }
 
+    /* ── TOP5 を大きく ── */
+    .ranking .rank-card { grid-template-columns: 72px 1fr; }
+    .ranking .rank-body { padding: 22px 26px; }
+    .ranking .rank-name { font-size: 17px; }
+    .ranking .rank-comment { font-size: 13.5px; }
+
+    /* ── サブ見出し ── */
+    .sub-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 16px;
+    }
+    .sub-label span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+    .sub-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--border), transparent);
+    }
+    .sub-label.second { margin-top: 44px; }
+
+    /* ── 6位以下：小さなボックス（数字は自動） ── */
+    .ranking-small {
+      counter-reset: rank 5;          /* 6位から数え始める */
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .mini-card {
+      counter-increment: rank;
+      display: flex;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--bg-card);
+      animation: fadeUp 0.5s ease both;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .mini-card:nth-child(1) { animation-delay: 0.05s; }
+    .mini-card:nth-child(2) { animation-delay: 0.10s; }
+    .mini-card:nth-child(3) { animation-delay: 0.15s; }
+    .mini-card:nth-child(4) { animation-delay: 0.20s; }
+    .mini-card:nth-child(5) { animation-delay: 0.25s; }
+    .mini-card:nth-child(6) { animation-delay: 0.30s; }
+    .mini-card:nth-child(7) { animation-delay: 0.35s; }
+    .mini-card:nth-child(8) { animation-delay: 0.40s; }
+
+    .mini-card:hover { border-color: var(--border-soft); background: var(--bg-hover); }
+
+    .mini-num::before {
+      content: counter(rank);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.2;
+      color: var(--text-dim);
+    }
+    .mini-num { min-width: 26px; text-align: center; }
+
+    .mini-body { flex: 1; min-width: 0; }
+
+    .mini-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .mini-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 13.5px;
+      font-weight: 300;
+      color: var(--text-main);
+    }
+
+    .mini-tag {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .mini-comment {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      line-height: 1.9;
+    }
+
     /* ── DIVIDER ── */
     .divider { display: flex; align-items: center; gap: 10px; margin: 40px 0 0; }
     .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--border-soft), transparent); }
@@ -264,6 +364,9 @@
     .footer-copy    { font-family: 'Cormorant Garamond', serif; font-size: 10px; color: var(--text-dim); letter-spacing: 0.2em; }
 
     @media (max-width: 480px) {
+      .ranking-small { grid-template-columns: 1fr; }
+      .ranking .rank-card { grid-template-columns: 48px 1fr; }
+      .ranking .rank-body { padding: 16px 16px; }
       .rank-card { grid-template-columns: 48px 1fr; }
       .rank-num .n { font-size: 24px; }
       .rank-card.top1 .rank-num .n { font-size: 30px; }
@@ -314,6 +417,8 @@
     <p class="rank-note">
       好きなキャラクターを順位つきで。順位は読み進めたりアニメを見たりするたびに変わるかもしれません。
     </p>
+
+    <div class="sub-label"><span>TOP 5</span></div>
 
     <div class="ranking">
 
@@ -380,67 +485,69 @@
         </div>
       </div>
 
-      <!-- 6位 -->
-      <div class="rank-card">
-        <div class="rank-num"><span class="n">6</span></div>
-        <div class="rank-body">
-          <div class="rank-head">
-            <span class="rank-name">アイシャ</span>
-            <span class="rank-tag">CV　高田憂希</span>
-          </div>
-          <p class="rank-comment">妹としての可愛さ。ワシャワシャしたくなる可愛さで、しかも優秀。</p>
-        </div>
-      </div>
-
-      <!-- 7位 -->
-      <div class="rank-card">
-        <div class="rank-num"><span class="n">7</span></div>
-        <div class="rank-body">
-          <div class="rank-head">
-            <span class="rank-name">ナナホシ</span>
-            <span class="rank-tag">CV　若山詩音</span>
-          </div>
-          <p class="rank-comment">孤独な土地で辛い思いをする姿が印象的。ここに感想を書く。</p>
-        </div>
-      </div>
-
-      <!-- 8位 -->
-      <div class="rank-card">
-        <div class="rank-num"><span class="n">8</span></div>
-        <div class="rank-body">
-          <div class="rank-head">
-            <span class="rank-name">ペルギウス</span>
-            <span class="rank-tag">CV　小山力也</span>
-          </div>
-          <p class="rank-comment">想像していた通りの、眉間に皺が入った屈強な男だった。</p>
-        </div>
-      </div>
-
-      <!-- 9位 -->
-      <div class="rank-card">
-        <div class="rank-num"><span class="n">9</span></div>
-        <div class="rank-body">
-          <div class="rank-head">
-            <span class="rank-name">リーリャ</span>
-            <span class="rank-tag">CV　Lynn</span>
-          </div>
-          <p class="rank-comment">近衛兵だったと小説で知って、意外と強いんだなと思った。</p>
-        </div>
-      </div>
-
-      <!-- 10位 -->
-      <div class="rank-card">
-        <div class="rank-num"><span class="n">10</span></div>
-        <div class="rank-body">
-          <div class="rank-head">
-            <span class="rank-name">ルーデウス</span>
-            <span class="rank-tag">CV　内山夕実</span>
-          </div>
-          <p class="rank-comment">ここに感想を書く。</p>
-        </div>
-      </div>
-
     </div><!-- /ranking -->
+
+    <div class="sub-label second"><span>6位 〜</span></div>
+
+    <!-- 6位以下：数字は自動で振られます（6, 7, 8…）。順番に並べるだけでOK -->
+    <div class="ranking-small">
+
+      <div class="mini-card">
+        <div class="mini-num"></div>
+        <div class="mini-body">
+          <div class="mini-head">
+            <span class="mini-name">アイシャ</span>
+            <span class="mini-tag">CV　高田憂希</span>
+          </div>
+          <p class="mini-comment">妹としての可愛さ。ワシャワシャしたくなる可愛さで、しかも優秀。</p>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        <div class="mini-num"></div>
+        <div class="mini-body">
+          <div class="mini-head">
+            <span class="mini-name">ナナホシ</span>
+            <span class="mini-tag">CV　若山詩音</span>
+          </div>
+          <p class="mini-comment">孤独な土地で辛い思いをする姿が印象的。ここに感想を書く。</p>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        <div class="mini-num"></div>
+        <div class="mini-body">
+          <div class="mini-head">
+            <span class="mini-name">ペルギウス</span>
+            <span class="mini-tag">CV　小山力也</span>
+          </div>
+          <p class="mini-comment">想像していた通りの、眉間に皺が入った屈強な男だった。</p>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        <div class="mini-num"></div>
+        <div class="mini-body">
+          <div class="mini-head">
+            <span class="mini-name">リーリャ</span>
+            <span class="mini-tag">CV　Lynn</span>
+          </div>
+          <p class="mini-comment">近衛兵だったと小説で知って、意外と強いんだなと思った。</p>
+        </div>
+      </div>
+
+      <div class="mini-card">
+        <div class="mini-num"></div>
+        <div class="mini-body">
+          <div class="mini-head">
+            <span class="mini-name">ルーデウス</span>
+            <span class="mini-tag">CV　内山夕実</span>
+          </div>
+          <p class="mini-comment">ここに感想を書く。</p>
+        </div>
+      </div>
+
+    </div><!-- /ranking-small -->
 
     <div class="divider"><span>✿</span><span class="sm">· · ·</span><span>✿</span></div>
 
